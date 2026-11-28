@@ -34,6 +34,9 @@ export type ShopifyProduct = {
 	handle: string;
 	description: string;
 	featuredImage?: ShopifyImage | null;
+	images: {
+		nodes: ShopifyImage[];
+	};
 	priceRange: {
 		minVariantPrice: ShopifyMoney;
 	};
@@ -64,72 +67,70 @@ export type ProductByHandleResponse = {
 	product: ShopifyProduct | null;
 };
 
-
 //CART
 
 export type ShopifyCart = {
-    id: string;
-    checkoutUrl: string;
-    totalQuantity: number;
-    cost: {
-        subtotalAmount: {
-            amount: string;
-            currencyCode: string;
-        };
-    };
-    lines: {
-        edges: ShopifyCartLineEdge[];
-    };
+	id: string;
+	checkoutUrl: string;
+	totalQuantity: number;
+	cost: {
+		subtotalAmount: {
+			amount: string;
+			currencyCode: string;
+		};
+	};
+	lines: {
+		edges: ShopifyCartLineEdge[];
+	};
 };
 
 export type CartLinesAddResponse = {
-    cartLinesAdd: {
-        cart: ShopifyCart | null;
-        userErrors: ShopifyUserError[];
-    }
+	cartLinesAdd: {
+		cart: ShopifyCart | null;
+		userErrors: ShopifyUserError[];
+	};
 };
 
 export type CartLinesRemoveResponse = {
-    cartLinesRemove: {
-        cart: ShopifyCart | null;
-        userErrors: ShopifyUserError[];
-    }
+	cartLinesRemove: {
+		cart: ShopifyCart | null;
+		userErrors: ShopifyUserError[];
+	};
 };
 
 export type ShopifyCartLineEdge = {
-    node: ShopifyCartLine;
+	node: ShopifyCartLine;
 };
 
 export type ShopifyCartLine = {
-    id: string;
-    quantity: number;
-    merchandise: {
-        id: string;
-        title: string;
-        price: {
-            amount: string;
-            currencyCode: string;
-        };
-        image?: {
-            url: string;
-            altText: string | null;
-        } | null;
-        product: {
-            title: string;
-            handle: string;
-        };
-    };
+	id: string;
+	quantity: number;
+	merchandise: {
+		id: string;
+		title: string;
+		price: {
+			amount: string;
+			currencyCode: string;
+		};
+		image?: {
+			url: string;
+			altText: string | null;
+		} | null;
+		product: {
+			title: string;
+			handle: string;
+		};
+	};
 };
 
 export type ShopifyUserError = {
-    field: string[] | null;
-    message: string;
+	field: string[] | null;
+	message: string;
 };
 
-
 export type CartCreateResponse = {
-    cartCreate:{
-        cart: ShopifyCart | null ;
-        userErrors: ShopifyUserError[];
-    };
+	cartCreate: {
+		cart: ShopifyCart | null;
+		userErrors: ShopifyUserError[];
+	};
 };

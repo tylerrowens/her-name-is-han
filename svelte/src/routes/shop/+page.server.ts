@@ -19,6 +19,12 @@ export async function load() {
           featuredImage {
           url
           }
+          images(first: 2) {
+            nodes {
+              url
+              altText
+            }
+          }
           priceRange {
             minVariantPrice {
               amount

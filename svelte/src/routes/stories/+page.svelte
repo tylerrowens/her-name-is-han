@@ -5,6 +5,8 @@
 	import BlogCard from '$lib/components/blog-main/BlogCard.svelte';
 	import PlaylistCard from '$lib/components/blog-main/PlaylistCard.svelte';
 	import Media from '$lib/components/Media.svelte';
+	import Swiper from 'swiper';
+	import 'swiper/css';
 
 	let { data }: { data: PageData } = $props();
 
@@ -64,6 +66,45 @@
 	);
 
 	let recipePosts = $derived(data.blogPosts.filter((post) => post.categories?.includes('recipe')));
+
+	let playlistElement: HTMLDivElement;
+	let recipeElement: HTMLDivElement;
+
+	onMount(() => {
+		const mobile = window.matchMedia('(max-width: 1075px)');
+		let playlistCarousel: Swiper | undefined;
+		let recipeCarousel: Swiper | undefined;
+
+		function createCarousel(element: HTMLDivElement) {
+			return new Swiper(element, {
+				slidesPerView: 'auto',
+				spaceBetween: 15,
+				slidesOffsetBefore: 15,
+				slidesOffsetAfter: 15
+			});
+		}
+
+		function updateCarousels() {
+			if (mobile.matches) {
+				playlistCarousel ??= createCarousel(playlistElement);
+				recipeCarousel ??= createCarousel(recipeElement);
+			} else {
+				playlistCarousel?.destroy(true, true);
+				recipeCarousel?.destroy(true, true);
+				playlistCarousel = undefined;
+				recipeCarousel = undefined;
+			}
+		}
+
+		updateCarousels();
+		mobile.addEventListener('change', updateCarousels);
+
+		return () => {
+			mobile.removeEventListener('change', updateCarousels);
+			playlistCarousel?.destroy(true, true);
+			recipeCarousel?.destroy(true, true);
+		};
+	});
 </script>
 
 <section class="w-full">
@@ -120,29 +161,41 @@
 				>The secret recipe for a great time shared at the table.</span
 			>
 		</p>
-		<div class="w-full overflow-x-auto scrollbar-none">
+		<div bind:this={playlistElement} class="swiper w-full min-[1076px]:!overflow-visible">
 			<div
-				class="page-x grid grid-flow-col auto-cols-[90%] gap-x-sm-3 sm:gap-x-md-4
-			pb-lg-5 sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-3 md:grid-flow-col md:grid-cols-none md:auto-cols-[min(90%,600px)] lg:mx-lg-5 xl:mx-lg-6 xxl:mx-[400px]"
+				class="swiper-wrapper playlist-wrapper page-x pb-lg-5
+			min-[1076px]:!grid min-[1076px]:!w-auto
+			min-[1076px]:!grid-cols-3 min-[1076px]:!gap-x-md-4
+			lg:mx-lg-5 xl:mx-lg-6 xxl:mx-[400px] max-[1075px]:!px-0 pb-lg-5"
 			>
 				{#each data.storiesPage?.playlistCards ?? [] as card (card._key)}
-					<div><PlaylistCard {card} /></div>
+					<div class="swiper-slide !w-[90%] min-[1076px]:!w-full">
+						<PlaylistCard {card} />
+					</div>
 				{/each}
 			</div>
 		</div>
 	</div>
 
-	<div class="">
+	<div>
 		<p class="pb-[71px] card-serif text-jjokbit page-x pt-sm-3 sm:pt-lg-4">
 			Han’s Recipes<br /><span class="text-ash">From our kitchen to yours.</span>
 		</p>
-		<div class="bg-jade-white w-full overflow-x-auto scrollbar-none">
+
+		<div
+			bind:this={recipeElement}
+			class="swiper bg-jade-white w-full scrollbar-none min-[1076px]:!overflow-visible"
+		>
 			<div
-				class="page-x grid grid-flow-col auto-cols-[90%] gap-x-sm-3 sm:gap-x-md-4
-			pb-lg-5 sm:grid-flow-row sm:auto-cols-auto sm:grid-cols-3 lg:mx-lg-5 xl:mx-lg-6 xxl:mx-[400px]"
+				class="swiper-wrapper page-x max-[1075px]:!px-0 pb-lg-5
+					min-[1076px]:!grid min-[1076px]:!w-auto
+					min-[1076px]:!grid-cols-3 min-[1076px]:!gap-x-md-4
+					lg:mx-lg-5 xl:mx-lg-6 xxl:mx-[400px]"
 			>
 				{#each recipePosts as post (post._id)}
-					<BlogCard {post} />
+					<div class="swiper-slide !w-[90%] min-[1076px]:!w-full">
+						<BlogCard {post} />
+					</div>
 				{/each}
 			</div>
 		</div>
