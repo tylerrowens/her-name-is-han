@@ -15,6 +15,17 @@ const query = /* GraphQL */ `
 				url
 				altText
 			}
+			images(first: 20) {
+				edges {
+					node {
+						id
+						url
+						altText
+						width
+						height
+					}
+				}
+			}
 			priceRange {
 				minVariantPrice {
 					amount

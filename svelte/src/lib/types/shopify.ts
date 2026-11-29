@@ -35,8 +35,10 @@ export type ShopifyProduct = {
 	description: string;
 	featuredImage?: ShopifyImage | null;
 	images: {
-		nodes: ShopifyImage[];
-	};
+        edges: {
+            node: ShopifyImage;
+        }[];
+    };
 	priceRange: {
 		minVariantPrice: ShopifyMoney;
 	};

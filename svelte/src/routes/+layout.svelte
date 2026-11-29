@@ -350,7 +350,7 @@
 					rel="noopener noreferrer"
 					class="inline-flex w-[190px] sm:w-[120px] aspect-[145/33] pb-[1px] items-center justify-center gap-1
 		rounded-[3px] bg-aegean text-jade-white leading-none trim-cap hover:bg-[#484848] transition-colors duration-200 ease-out"
-					><span class="inline-flex items-center gap-1"> Order &#x2197; </span></a
+					>Order &#x2197;</a
 				>
 			</nav>
 			<nav class="sm:hidden flex justify-self-end items-end nav-serif small-caps trim-cap">

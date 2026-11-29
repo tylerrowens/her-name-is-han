@@ -38,7 +38,7 @@
 			</button>
 		</header>
 
-		<div class="mt-[50px] min-h-0 flex-auto overflow-y-auto overscroll-contain">
+		<div class="mt-[50px] min-h-0 flex-auto">
 			{#if lines.length > 0}
 				<div class="flex flex-col gap-[50px]">
 					{#each lines as line (line.node.id)}

@@ -4,6 +4,8 @@
 	import type { ShopifyVariant } from '$lib/types/shopify';
 	import { page } from '$app/state';
 	import { getContext } from 'svelte';
+	import Swiper from 'swiper';
+	import 'swiper/css';
 
 	let { data }: { data: PageData } = $props();
 
@@ -129,6 +131,41 @@
 			variant.selectedOptions.every(({ name, value }) => nextOptions[name] === value)
 		);
 	}
+
+	let images = $derived(data.product.images.edges.map(({ node }) => node));
+	let currentImageIndex = $state(0);
+	let productSwiper: Swiper | undefined;
+
+	function setupProductSwiper(element: HTMLElement) {
+		const instance = new Swiper(element, {
+			slidesPerView: 1,
+			rewind: true,
+			speed: 0,
+			resistance: true,
+			resistanceRatio: 0,
+			on: {
+				slideChange(swiper) {
+					currentImageIndex = swiper.activeIndex;
+				}
+			}
+		});
+
+		productSwiper = instance;
+		currentImageIndex = 0;
+
+		return {
+			destroy() {
+				productSwiper = undefined;
+				instance.destroy(true, true);
+			}
+		};
+	}
+
+	function nextImage() {
+		if (productSwiper?.allowClick && images.length > 1) {
+			productSwiper.slideNext();
+		}
+	}
 </script>
 
 <section class="page-x pt-[135px]">
@@ -144,14 +181,46 @@
 	<div class="w-100dvw">
 		<div class="flex flex-col justify-center items-center pb-[120px] gap-[120px]">
 			<div class="grid grid-cols-1 gap-md-4 sm:grid-cols-[400px_450px] xxl:grid-cols-[600px_450px]">
-				<div class="aspect-[3/4] sm:w-[400px] xxl:w-[600px] self-start overflow-hidden">
-					{#if data.product.featuredImage?.url}
-						<img
-							src={data.product.featuredImage.url}
-							alt={data.product.featuredImage.altText ?? data.product.title}
-						/>
-					{/if}
-				</div>
+				{#key data.product.id}
+					<div
+						class="relative aspect-[3/4] w-full self-start overflow-hidden sm:w-[400px] xxl:w-[600px]"
+					>
+						<div class="swiper h-full w-full" use:setupProductSwiper>
+							<div class="swiper-wrapper">
+								{#each images as image, index (image.url)}
+									<div class="swiper-slide">
+										<button
+											type="button"
+											class="h-full w-full cursor-pointer"
+											aria-label={`Product image ${index + 1} of ${images.length}. Show next image`}
+											tabindex={index === currentImageIndex ? 0 : -1}
+											onclick={nextImage}
+										>
+											<img
+												src={image.url}
+												alt={image.altText ?? data.product.title}
+												class="h-full w-full object-cover"
+												draggable="false"
+											/>
+										</button>
+									</div>
+								{/each}
+							</div>
+						</div>
+
+						{#if images.length > 1}
+							<div
+								class="pointer-events-none absolute bottom-sm-3 sm:right-auto right-sm-3 sm:left-1/2 sm:-translate-x-1/2 z-10"
+							>
+								<span
+									class="inline-flex h-[22px] w-[42px] items-center justify-center rounded-[3px] bg-ash/25 text-jade-white small-serif tabular-nums"
+								>
+									{currentImageIndex + 1}/{images.length}
+								</span>
+							</div>
+						{/if}
+					</div>
+				{/key}
 				<div class="flex flex-col gap-md-4">
 					<p class="trim-cap card-serif">{data.product.title}</p>
 					<div class="flex flex-col gap-sm-3">
