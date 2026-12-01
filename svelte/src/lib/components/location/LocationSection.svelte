@@ -3,7 +3,7 @@
 	import { PortableText } from '@portabletext/svelte';
 	import Swiper from 'swiper';
 	import 'swiper/css';
-	import { urlFor } from '$lib/sanity/image';
+	import SanityImage from '$lib/components/SanityImage.svelte';
 
 	type Locations = LOCATIONS_PAGE_QUERY_RESULT[number];
 
@@ -52,43 +52,48 @@
 <section>
 	<div class="grid grid-cols-1 gap-md-4 sm:grid-cols-[600px_450px]">
 		{#key location._id}
-	<div class="relative aspect-[4/3] overflow-hidden sm:aspect-auto">
-		{#if images.length > 0}
-			<div class="swiper h-full w-full" use:setupLocationSwiper>
-				<div class="swiper-wrapper">
-					{#each images as image, index (image._key)}
-						<div class="swiper-slide">
-							<button
-								type="button"
-								class="h-full w-full cursor-pointer"
-								aria-label={`${location.name ?? 'Location'} image ${index + 1} of ${images.length}. Show next image`}
-								tabindex={index === currentImageIndex ? 0 : -1}
-								onclick={nextImage}
-							>
-								<img
-									src={urlFor(image).width(1200).height(900).url()}
-									alt={image.alt ?? location.name ?? 'Location'}
-									class="h-full w-full object-cover"
-									draggable="false"
-								/>
-							</button>
+			<div class="relative aspect-[4/3] overflow-hidden sm:aspect-auto">
+				{#if images.length > 0}
+					<div class="swiper h-full w-full" use:setupLocationSwiper>
+						<div class="swiper-wrapper">
+							{#each images as image, index (image._key)}
+								<div class="swiper-slide">
+									<button
+										type="button"
+										class="h-full w-full cursor-pointer"
+										aria-label={`${location.name ?? 'Location'} image ${index + 1} of ${images.length}. Show next image`}
+										tabindex={index === currentImageIndex ? 0 : -1}
+										onclick={nextImage}
+									>
+										<SanityImage
+											{image}
+											alt={image.alt ?? location.name ?? 'Location'}
+											width={600}
+											height={450}
+											sizes="(min-width: 1075px) 600px, 100vw"
+											class="h-full w-full object-cover"
+											draggable={false}
+										/>
+									</button>
+								</div>
+							{/each}
 						</div>
-					{/each}
-				</div>
-			</div>
+					</div>
 
-			{#if images.length > 1}
-				<div class="pointer-events-none absolute bottom-[13px] sm:right-auto right-[13px] sm:left-1/2 sm:-translate-x-1/2 z-10">
-					<span
-						class="inline-flex h-[22px] w-[42px] items-center justify-center rounded-[3px] bg-ash/25 text-jade-white small-serif tabular-nums"
-					>
-						{currentImageIndex + 1}/{images.length}
-					</span>
-				</div>
-			{/if}
-		{/if}
-	</div>
-{/key}
+					{#if images.length > 1}
+						<div
+							class="pointer-events-none absolute bottom-[13px] sm:right-auto right-[13px] sm:left-1/2 sm:-translate-x-1/2 z-10"
+						>
+							<span
+								class="inline-flex h-[22px] w-[42px] items-center justify-center rounded-[3px] bg-ash/25 text-jade-white small-serif tabular-nums"
+							>
+								{currentImageIndex + 1}/{images.length}
+							</span>
+						</div>
+					{/if}
+				{/if}
+			</div>
+		{/key}
 		<div class="flex flex-col gap-md-4 sm:justify-between">
 			<p class="trim-cap body-serif sm:card-serif">{location.name}</p>
 			{#if location.description}

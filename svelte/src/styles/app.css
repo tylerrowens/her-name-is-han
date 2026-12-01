@@ -205,3 +205,8 @@ body {
 @utility page-x {
 	@apply px-[15px] lg:px-[50px];
 }
+
+/*
+import { isImageWithAsset } from '@sanity/sveltekit/image';
+import SanityImage from './SanityImage.svelte';
+*/

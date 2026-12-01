@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { urlFor } from '$lib/sanity/image';
+	import SanityImage from '$lib/components/SanityImage.svelte';
 	import type { MENU_PAGE_QUERY_RESULT } from '$lib/sanity/sanity.types';
 
 	type Menu = NonNullable<NonNullable<MENU_PAGE_QUERY_RESULT>['menu']>;
@@ -24,13 +24,13 @@
 		<div class="flex flex-row justify-center">
 			<div class="flex flex-col w-full">
 				<div class="aspect-[4/3] w-full overflow-hidden">
-					<img
-						class="h-full w-full object-cover"
-						src={urlFor(image).width(1600).height(1200).fit('crop').auto('format').url()}
+					<SanityImage
+						{image}
 						alt={image.alt ?? ''}
-						width="1600"
-						height="1200"
-						loading="lazy"
+						width={685}
+						height={514}
+						sizes="(min-width: 1075px) 50vw, 100vw"
+						class="h-full w-full object-cover"
 					/>
 				</div>
 

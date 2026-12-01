@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { urlFor } from '$lib/sanity/image';
+	import { isImageWithAsset } from '@sanity/sveltekit/image';
+	import SanityImage from './SanityImage.svelte';
 
 	type Color =
 		| 'brown'
@@ -17,7 +18,7 @@
 		headline: string;
 		backgroundColor: Color;
 		textColor: Color;
-		image: Parameters<typeof urlFor>[0] | null;
+		image: NonNullable<Parameters<typeof isImageWithAsset>[0]> | null;
 	};
 
 	let { card }: { card: NewsletterCard } = $props();
@@ -86,9 +87,12 @@
 	aria-labelledby="newsletter-heading"
 >
 	{#if card.image}
-		<img
-			src={urlFor(card.image).width(800).url()}
+		<SanityImage
+			image={card.image}
 			alt=""
+			width={384}
+			height={216}
+			sizes="(min-width: 2200px) 374px, 254px"
 			class="hidden md-card:block aspect-[16/9] w-full object-cover"
 		/>
 	{/if}
