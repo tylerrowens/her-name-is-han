@@ -29,7 +29,9 @@
 
 <article class="page-x sm:mx-[0px]">
 	<div class="flex flex-col my-lg-5">
-		<h1 class="self-center about-card-serif sm:large-serif text-center w-full sm:w-[700px] text-balance">
+		<h1
+			class="self-center about-card-serif sm:large-serif text-center w-full sm:w-[700px] text-balance"
+		>
 			{post.title}
 		</h1>
 	</div>
@@ -67,7 +69,15 @@
 	<div class="flex flex-row justify-center">
 		<div class="flex flex-col w-full sm:w-[800px]">
 			<div class="aspect-[4/3] w-full self-center overflow-hidden">
-				<Media media={post.mainMedia} title={post.title} />
+				<Media
+					media={post.mainMedia}
+					title={post.title}
+					width={800}
+					height={600}
+					loading="eager"
+					fetchpriority="high"
+					sizes="(min-width: 1075px) 800px, 100vw"
+				/>
 			</div>
 		</div>
 	</div>

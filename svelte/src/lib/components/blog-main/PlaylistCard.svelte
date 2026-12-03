@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { urlFor } from '$lib/sanity/image';
+	import SanityImage from '../SanityImage.svelte';
 	import { PortableText } from '@portabletext/svelte';
 	import type { STORIES_PAGE_QUERY_RESULT } from '$lib/sanity/sanity.types';
 
@@ -51,10 +51,13 @@
 				{#if card.image?.asset?._ref}
 					<div class="absolute bottom-sm-3 right-sm-3">
 						<div class="aspect-[1/1] w-[clamp(100px,45cqw,200px)]">
-							<img
-								class="h-full w-full object-cover"
-								src={urlFor(card.image).width(400).height(400).url()}
+							<SanityImage
+								image={card.image}
 								alt=""
+								width={200}
+								height={200}
+								sizes="200px"
+								class="h-full w-full object-cover"
 							/>
 						</div>
 					</div>

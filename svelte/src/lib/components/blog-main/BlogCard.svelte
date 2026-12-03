@@ -28,7 +28,13 @@
 <section>
 	<a href={`/stories/${post.slug ?? ''}`}>
 		<div class="aspect-[4/3] w-full overflow-hidden">
-			<Media media={post.mainMedia} title={post.title} />
+			<Media
+				media={post.mainMedia}
+				title={post.title}
+				width={400}
+				height={300}
+				sizes="(min-width: 1075px) 33.33vw, 100vw"
+			/>
 		</div>
 
 		<div>

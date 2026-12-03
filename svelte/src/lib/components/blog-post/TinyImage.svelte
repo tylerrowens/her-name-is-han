@@ -16,7 +16,7 @@
 	<div class="sm:w-[300px] justify-items-center">
 		<div class="p-xs-2">
 			<div class="aspect-[3/4] w-full sm:w-[200px] overflow-hidden">
-				<Media {media} />
+				<Media {media} width={200} height={267} sizes="(min-width: 1075px) 200px, 100vw" />
 			</div>
 			{#if caption}
 				<div class="pt-sm-3 w-full sm:w-[200px] small-serif text-center text-balance">

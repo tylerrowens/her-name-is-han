@@ -16,13 +16,11 @@
 	<div class="w-full sm:w-[800px]">
 		<div class="ml-auto w-fit">
 			<div class="aspect-[4/3] w-full sm:w-[350px] overflow-hidden">
-				<Media {media} />
+				<Media {media} width={350} height={263} sizes="(min-width: 1075px) 350px, 100vw" />
 			</div>
 			{#if caption}
 				<div>
-					<div
-						class="pt-sm-3 mx-auto w-full sm:w-[200px] small-serif text-center text-balance"
-					>
+					<div class="pt-sm-3 mx-auto w-full sm:w-[200px] small-serif text-center text-balance">
 						<PortableText value={caption} components={{ marks: { smallCaps: SmallCaps } }} />
 					</div>
 				</div>
