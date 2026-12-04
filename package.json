@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@mux/mux-video": "^0.31.6"
+  }
+}

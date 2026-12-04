@@ -1,5 +1,5 @@
 <script lang="ts">
-	import '@mux/mux-player';
+	import '@mux/mux-video';
 	import SanityImage from './SanityImage.svelte';
 	import type { MediaData } from '$lib/types/media';
 
@@ -38,8 +38,8 @@
 		class="block h-full w-full object-cover"
 	/>
 {:else if media?.mediaType === 'video' && playbackId}
-	<mux-player
-		class="block h-full w-full [--controls:none] [--media-object-fit:cover]"
+	<mux-video
+		class="block h-full w-full [--media-object-fit:cover]"
 		playback-id={playbackId}
 		metadata-video-id={media.video?.asset?.assetId ?? undefined}
 		metadata-video-title={title ?? undefined}
@@ -48,8 +48,7 @@
 		muted
 		loop
 		playsinline
-		controls={false}
+		preload="metadata"
 		aria-label={title ? `${title} video` : 'Looping video'}
-	>
-	</mux-player>
+	></mux-video>
 {/if}
