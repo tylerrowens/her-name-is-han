@@ -26,8 +26,7 @@ export const menuItem = defineType({
     defineField({
       name: 'price',
       title: 'Price',
-      type: 'number',
-      validation: (rule) => rule.required().error('Enter price'),
+      type: 'string',
     }),
     defineField({
       name: 'addons',

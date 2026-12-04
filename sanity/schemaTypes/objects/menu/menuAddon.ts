@@ -15,7 +15,7 @@ export const menuAddon = defineType({
     defineField({
       name: 'price',
       title: 'Price',
-      type: 'number',
+      type: 'string',
     }),
   ],
 
