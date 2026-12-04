@@ -66,7 +66,7 @@
 			/>
 
 			<mux-video
-				class="absolute inset-0 block h-full w-full object-cover"
+				class="absolute inset-0 block h-full w-full [--media-object-fit:cover]"
 				class:opacity-0={!isPlaying}
 				playback-id={playbackId}
 				metadata-video-id={media.video?.asset?.assetId ?? undefined}
