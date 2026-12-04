@@ -19,7 +19,7 @@
 	let { menus }: Props = $props();
 </script>
 
-<div class="bg-menu-nav w-dvw h-auto page-x pt-[70px] pb-[30px]">
+<div class="bg-location-nav w-dvw h-auto page-x pt-[70px] pb-[30px]">
 	{#each menus as location (location._id)}
 		{@const firstMenu = location.menus?.[0]}
 		{#if location.slug && firstMenu?.slug}

@@ -27,7 +27,7 @@
 	}
 </script>
 
-<div class="bg-reservation-nav w-dvw h-auto page-x pt-[70px] pb-[30px]">
+<div class="bg-location-nav w-dvw h-auto page-x pt-[70px] pb-[30px]">
 	{#each reservations as reservation (reservation._id)}
 		{@const menuList = formatMenus(reservation.menus)}
 		{#if reservation.reservationUrl}

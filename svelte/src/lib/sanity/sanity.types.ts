@@ -110,7 +110,7 @@ export type WineSection = {
 export type MenuAddon = {
   _type: "menuAddon";
   title?: string;
-  price?: number;
+  price?: string;
 };
 
 export type DrinkItem = {
@@ -127,7 +127,7 @@ export type MenuItem = {
   title?: string;
   koreantitle?: string;
   description?: string;
-  price?: number;
+  price?: string;
   addons?: Array<{
     _key: string;
   } & MenuAddon>;
@@ -1053,12 +1053,12 @@ export type MENU_PAGE_QUERY_RESULT = {
           title: string | null;
           koreantitle: string | null;
           description: string | null;
-          price: number | null;
+          price: string | null;
           addons: Array<{
             _key: string;
             _type: "menuAddon";
             title: string | null;
-            price: number | null;
+            price: string | null;
           }> | null;
         }> | null;
         images: Array<{
