@@ -24,7 +24,17 @@
 	}: Props = $props();
 
 	const playbackId = $derived(media?.mediaType === 'video' ? media.video?.asset?.playbackId : null);
+
+	const posterUrl = $derived(
+		playbackId ? `https://image.mux.com/${playbackId}/thumbnail.webp?time=0` : undefined
+	);
 </script>
+
+<svelte:head>
+	{#if posterUrl && fetchpriority === 'high'}
+		<link rel="preload" as="image" href={posterUrl} fetchpriority="high" />
+	{/if}
+</svelte:head>
 
 {#if media?.mediaType === 'image' && media.image?.asset}
 	<SanityImage
@@ -41,6 +51,7 @@
 	<mux-video
 		class="block h-full w-full [--media-object-fit:cover]"
 		playback-id={playbackId}
+		poster={posterUrl}
 		metadata-video-id={media.video?.asset?.assetId ?? undefined}
 		metadata-video-title={title ?? undefined}
 		stream-type="on-demand"

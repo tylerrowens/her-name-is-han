@@ -121,7 +121,7 @@
 					<p class="font-korean text-[14px] trim-cap pt-xs-3">{data.storiesPage?.koreanTitle}</p>
 				</div>
 			</div>
-			<Media media={data.storiesPage?.topBanner ?? null} />
+			<Media media={data.storiesPage?.topBanner ?? null} loading="eager" fetchpriority="high" />
 		</div>
 	</div>
 
