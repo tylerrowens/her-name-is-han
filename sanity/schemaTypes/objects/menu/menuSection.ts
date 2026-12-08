@@ -29,6 +29,7 @@ export const menuSection = defineType({
         defineArrayMember({type: 'foodSection'}),
         defineArrayMember({type: 'wineSection'}),
         defineArrayMember({type: 'simpleDrinkSection'}),
+        defineArrayMember({type: 'note'}),
       ],
       validation: (rule) => rule.required().min(1).error('Add at least one content group.'),
     }),

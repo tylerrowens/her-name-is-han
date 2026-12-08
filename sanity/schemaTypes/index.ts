@@ -20,6 +20,7 @@ import {mainMedia} from './objects/mainMedia'
 import {menuSection} from './objects/menu/menuSection'
 import {foodSection} from './objects/menu/foodSection'
 import {simpleDrinkSection} from './objects/menu/simpleDrinkSection'
+import {note} from './objects/menu/note'
 import {menuItem} from './objects/menu/menuItem'
 import {menuAddon} from './objects/menu/menuAddon'
 import {wineSection} from './objects/menu/wineSection'
@@ -29,6 +30,7 @@ import {menuPhoto} from './objects/menu/menuPhoto'
 import {menuImage} from './objects/menu/menuImage'
 import {drinkItem} from './objects/menu/drinkItem'
 import {menuImageDiptych} from './objects/menu/menuImageDiptych'
+
 import {dialogueCard} from './objects/dialogueCard'
 import {fullQuoteCard} from './objects/fullQuoteCard'
 import {simpleQuoteCard} from './objects/simpleQuoteCard'
@@ -54,6 +56,7 @@ export const schemaTypes = [
   menuSection,
   foodSection,
   simpleDrinkSection,
+  note,
   menuItem,
   drinkItem,
   menuAddon,
@@ -65,5 +68,5 @@ export const schemaTypes = [
   menuImageDiptych,
   dialogueCard,
   fullQuoteCard,
-  simpleQuoteCard
+  simpleQuoteCard,
 ]
