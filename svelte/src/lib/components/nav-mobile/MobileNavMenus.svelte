@@ -23,9 +23,7 @@
 <section class="flex flex-col min-h-dvh w-full bg-location-nav page-x body-serif">
 	<div class="sticky top-0 pt-[135px] bg-location-nav z-10 pb-md-4">
 		<div class="relative flex items-center justify-center text-center">
-			<button type="button" onclick={onBack} class="absolute left-0 nav-serif trim-cap">
-				←
-			</button>
+			<button type="button" onclick={onBack} class="absolute left-0 nav-serif trim-cap"> ← </button>
 			<div>
 				<h1 class="nav-serif small-caps trim-cap">menu</h1>
 			</div>
