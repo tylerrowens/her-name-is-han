@@ -11,3 +11,4 @@ export const handle = handlePreviewMode({
   client: serverClient,
   preview: {redirect}
 });
+

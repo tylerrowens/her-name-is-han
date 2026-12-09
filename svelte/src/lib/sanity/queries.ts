@@ -189,7 +189,7 @@ export const BLOG_OVERVIEW_QUERY = defineQuery(`
 `);
 
 export const STORIES_PAGE_QUERY = defineQuery(`
-    *[ _type == "storiesPage" ][0] {
+    *[_type == "storiesPage" && _id == "storiesPage"][0] {
         _id,
         englishTitle,
         koreanTitle,
