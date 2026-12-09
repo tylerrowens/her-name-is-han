@@ -2,9 +2,11 @@
 	import { onMount } from 'svelte';
 	import type { PageData } from './$types';
 	import HomeNewsletterForm from '$lib/components/HomeNewsletterForm.svelte';
+	import '@mux/mux-video';
 
 	let { data }: { data: PageData } = $props();
 	let now = $state<Date | null>(null);
+	let playbackId = $derived(data.newsletterCard?.heroVideo?.asset?.playbackId);
 
 	onMount(() => {
 		now = new Date();
@@ -86,12 +88,18 @@
 			</p>
 		{/if}
 	</div>
-	<video
-		class="min-h-0 h-full w-full mx-auto lg:max-w-[1700px] xxl:max-w-[2200px] page-x sm:px-[90px] object-contain object-bottom"
-		autoplay
-		muted
-		playsinline
-		loop
-		><source src="/images/homepage-animation.mp4" type="video/mp4" />
-	</video>
+	{#if playbackId}
+		<mux-video
+			class="min-h-0 h-full w-full mx-auto lg:max-w-[1700px] xxl:max-w-[2200px]
+			page-x sm:px-[90px]
+			[--media-object-fit:contain] [--media-object-position:center_bottom]"
+			playback-id={playbackId}
+			stream-type="on-demand"
+			autoplay="muted"
+			muted
+			playsinline
+			loop
+			preload="metadata"
+		></mux-video>
+	{/if}
 </section>

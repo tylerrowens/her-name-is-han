@@ -283,12 +283,17 @@ export const LOCATIONS_NAV_QUERY = defineQuery(`
     }
 `);
 
-export const NEWSLETTER_CARD_QUERY = `*[_type == "newsletterCard"][0]{
-  headline,
-  backgroundColor,
-  textColor,
-  image
-}`;
+export const NEWSLETTER_CARD_QUERY = defineQuery(`
+  *[_type == "newsletterCard"][0]{
+    headline,
+    backgroundColor,
+    textColor,
+    image,
+    heroVideo{
+      asset->{playbackId, assetId}
+    }
+  }
+`);
 
 export const ABOUT_PAGE_QUERY = `*[_type == "aboutPage"][0]{
   _id,

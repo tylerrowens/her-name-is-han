@@ -15,20 +15,34 @@ const colorOptions = [
 
 export const newsletterCard = defineType({
   name: 'newsletterCard',
-  title: 'Newsletter Card',
+  title: 'Home Page',
   type: 'document',
 
+  groups: [
+    {name: 'hero', title: 'Homepage Video', default: true},
+    {name: 'newsletter', title: 'Newsletter Card'},
+  ],
+
   fields: [
+    defineField({
+      name: 'heroVideo',
+      title: 'Video',
+      type: 'mux.video',
+      group: 'hero',
+    }),
+
     defineField({
       name: 'headline',
       title: 'Headline',
       type: 'string',
+      group: 'newsletter',
       validation: (rule) => rule.required().error('Add an author.'),
     }),
     defineField({
       name: 'backgroundColor',
       title: 'Background Color',
       type: 'string',
+      group: 'newsletter',
       options: {list: colorOptions},
       validation: (rule) => rule.required(),
     }),
@@ -43,6 +57,7 @@ export const newsletterCard = defineType({
       name: 'image',
       title: 'Image',
       type: 'image',
+      group: 'newsletter',
       options: {hotspot: true},
       validation: (rule) => rule.required(),
     }),

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ProductCard from '$lib/components/shop/ProductCard.svelte';
+	import '@mux/mux-video';
 	let { data } = $props();
 </script>
 
@@ -10,15 +11,19 @@
 	</div>
 	<div class="w-full py-lg-4">
 		<div class="flex flex-col items-center">
-			<video
-				class="h-auto w-[450px] max-[590px]:w-full max-[590px]:px-[40px]"
-				autoplay
-				muted
-				loop
-				playsinline
-			>
-				<source src="/images/homepage-animation.mp4" type="video/mp4" />
-			</video>
+			{#if data.heroPlaybackId}
+				<mux-video
+					class="block aspect-video w-[450px] max-[590px]:w-full max-[590px]:px-[40px]
+			[--media-object-fit:contain]"
+					playback-id={data.heroPlaybackId}
+					stream-type="on-demand"
+					autoplay="muted"
+					muted
+					loop
+					playsinline
+					preload="metadata"
+				></mux-video>
+			{/if}
 		</div>
 	</div>
 	<div class="bg-jade-white">
