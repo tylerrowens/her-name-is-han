@@ -12,7 +12,7 @@
 	<p class="body-serif text-center small-caps pb-sm-3">instructions:</p>
 
 	{#if block.instructions?.length}
-		<ol class="w-full sm:w-[440px] self-center nav-serif list-decimal pl-[1.5em]">
+		<ol class="w-full sm:w-[440px] self-center nav-serif list-decimal pl-[1.5em] space-y-[1em]">
 			{#each block.instructions as instruction}
 				<li class="text-pretty">{instruction}</li>
 			{/each}

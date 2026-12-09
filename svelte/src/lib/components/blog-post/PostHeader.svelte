@@ -84,7 +84,7 @@
 
 	{#if post.featuredText}
 		<div class="flex flex-col my-lg-4">
-			<div class="w-full sm:w-[440px] self-center nav-serif text-pretty">
+			<div class="w-full sm:w-[440px] [&>p+p]:mt-[1em] self-center nav-serif text-pretty">
 				<PortableText value={post.featuredText} components={{ marks: { smallCaps: SmallCaps } }} />
 			</div>
 		</div>
