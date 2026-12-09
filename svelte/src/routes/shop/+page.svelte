@@ -16,6 +16,7 @@
 					class="block aspect-video w-[450px] max-[590px]:w-full max-[590px]:px-[40px]
 			[--media-object-fit:contain]"
 					playback-id={data.heroPlaybackId}
+					poster={`https://image.mux.com/${data.heroPlaybackId}/thumbnail.webp?time=0`}
 					stream-type="on-demand"
 					autoplay="muted"
 					muted

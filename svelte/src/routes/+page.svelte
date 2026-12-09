@@ -94,6 +94,7 @@
 			page-x sm:px-[90px]
 			[--media-object-fit:contain] [--media-object-position:center_bottom]"
 			playback-id={playbackId}
+			poster={`https://image.mux.com/${playbackId}/thumbnail.webp?time=0`}
 			stream-type="on-demand"
 			autoplay="muted"
 			muted
