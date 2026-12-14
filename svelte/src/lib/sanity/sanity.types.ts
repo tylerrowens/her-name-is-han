@@ -286,24 +286,7 @@ export type AboutPage = {
   _updatedAt: string;
   _rev: string;
   headline?: string;
-  story?: Array<{
-    children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "normal" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "blockquote";
-    listItem?: "bullet" | "number";
-    markDefs?: Array<{
-      href?: string;
-      _type: "link";
-      _key: string;
-    }>;
-    level?: number;
-    _type: "block";
-    _key: string;
-  }>;
+  story?: SimplePortableText;
   cards?: Array<{
     _key: string;
   } & FullQuoteCard | {
@@ -370,7 +353,6 @@ export type Menu = {
   title?: string;
   slug?: Slug;
   backgroundColor?: "brown" | "beige" | "coolGrey" | "warmGrey" | "lightNavy" | "mediumNavy" | "darkNavy" | "yellow" | "green" | "blue";
-  titleTextColor?: "white" | "yellow";
   sections?: Array<{
     _key: string;
   } & MenuSection>;
@@ -429,8 +411,6 @@ export type StoriesPage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  englishTitle?: string;
-  koreanTitle?: string;
   topBanner?: MainMedia;
   playlistCards?: Array<{
     cardTitle?: SimplePortableText;
@@ -449,13 +429,6 @@ export type StoriesPage = {
     _type: "playlistCard";
     _key: string;
   }>;
-};
-
-export type BlogPostReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "blogPost";
 };
 
 export type BlogPost = {
@@ -487,9 +460,6 @@ export type BlogPost = {
     _key: string;
   } & InstructionsBlock>;
   credits?: CreditsBlock;
-  relatedStories?: Array<{
-    _key: string;
-  } & BlogPostReference>;
 };
 
 export type SanityReleaseMetadata = {
@@ -711,7 +681,7 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type AllSanitySchemaTypes = SimpleQuoteCard | FullQuoteCard | DialogueCard | MenuImageDiptych | MenuImage | SanityImageAssetReference | MenuPhoto | WineItem | WineSubsection | WineSection | MenuAddon | DrinkItem | MenuItem | Note | SimpleDrinkSection | FoodSection | MenuSection | MainMedia | SimplePortableText | TextBlock | PullQuote | PostImage | InterviewEntry | InstructionsBlock | IngredientsBlock | ImageDiptych | CreditsBlock | LocationsPage | AboutPage | NewsletterCard | SanityImageCrop | SanityImageHotspot | MuxVideoAssetReference | MuxVideo | Menu | Slug | MenuReference | Location | StoriesPage | BlogPostReference | BlogPost | SanityReleaseMetadata | SystemRelease | MuxVideoAsset | MuxAssetData | MuxMasterFile | MuxStaticRenditions | MuxStaticRenditionFile | MuxPlaybackId | MuxTrack | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
+export type AllSanitySchemaTypes = SimpleQuoteCard | FullQuoteCard | DialogueCard | MenuImageDiptych | MenuImage | SanityImageAssetReference | MenuPhoto | WineItem | WineSubsection | WineSection | MenuAddon | DrinkItem | MenuItem | Note | SimpleDrinkSection | FoodSection | MenuSection | MainMedia | SimplePortableText | TextBlock | PullQuote | PostImage | InterviewEntry | InstructionsBlock | IngredientsBlock | ImageDiptych | CreditsBlock | LocationsPage | AboutPage | NewsletterCard | SanityImageCrop | SanityImageHotspot | MuxVideoAssetReference | MuxVideo | Menu | Slug | MenuReference | Location | StoriesPage | BlogPost | SanityReleaseMetadata | SystemRelease | MuxVideoAsset | MuxAssetData | MuxMasterFile | MuxStaticRenditions | MuxStaticRenditionFile | MuxPlaybackId | MuxTrack | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageMetadata | SanityFileAsset | SanityAssetSourceData | SanityImageAsset | Geopoint;
 
 // Source: ../svelte/src/lib/sanity/queries.ts
 // Variable: BLOG_POST_QUERY
@@ -832,40 +802,7 @@ export type BLOG_POST_QUERY_RESULT = {
     text?: SimplePortableText;
   }> | null;
   credits: CreditsBlock | null;
-  relatedStories: Array<{
-    _id: string;
-    title: string | null;
-    slug: string | null;
-    author: string | null;
-    publishedDate: string | null;
-    categories: Array<string> | Array<never>;
-    mainMedia: {
-      mediaType: "image" | "video" | null;
-      image: {
-        alt: string | null;
-        crop: SanityImageCrop | null;
-        hotspot: SanityImageHotspot | null;
-        asset: {
-          _id: string;
-          url: string | null;
-          metadata: {
-            dimensions: SanityImageDimensions | null;
-          } | null;
-        } | null;
-      } | null;
-      video: {
-        asset: {
-          _id: string;
-          assetId: string | null;
-          playbackId: string | null;
-          filename: string | null;
-          status: string | null;
-          aspectRatio: string | null;
-          duration: number | null;
-        } | null;
-      } | null;
-    } | null;
-  }> | null;
+  relatedStories: null;
 } | null;
 
 // Source: ../svelte/src/lib/sanity/queries.ts
@@ -908,11 +845,11 @@ export type BLOG_OVERVIEW_QUERY_RESULT = Array<{
 
 // Source: ../svelte/src/lib/sanity/queries.ts
 // Variable: STORIES_PAGE_QUERY
-// Query: *[ _type == "storiesPage" ][0] {        _id,        englishTitle,        koreanTitle,        topBanner {            mediaType,            image {                alt,                crop,                hotspot,                asset-> {                    _id,                    url,                    metadata {                        dimensions                    }                }            },            video {                asset-> {                    _id,                    assetId,                    playbackId,                    filename,                    status,                    "aspectRatio": data.aspect_ratio,                    "duration": data.duration                }            }        },        playlistCards[]{	        _key,          cardTitle,          title,          author,	        backgroundColor,	        textColor,	        image,	        spotifyUrl        }    }
+// Query: *[_type == "storiesPage" && _id == "storiesPage"][0] {        _id,        englishTitle,        koreanTitle,        topBanner {            mediaType,            image {                alt,                crop,                hotspot,                asset-> {                    _id,                    url,                    metadata {                        dimensions                    }                }            },            video {                asset-> {                    _id,                    assetId,                    playbackId,                    filename,                    status,                    "aspectRatio": data.aspect_ratio,                    "duration": data.duration                }            }        },        playlistCards[]{	        _key,          cardTitle,          title,          author,	        backgroundColor,	        textColor,	        image,	        spotifyUrl        }    }
 export type STORIES_PAGE_QUERY_RESULT = {
-  _id: string;
-  englishTitle: string | null;
-  koreanTitle: string | null;
+  _id: "storiesPage";
+  englishTitle: null;
+  koreanTitle: null;
   topBanner: {
     mediaType: "image" | "video" | null;
     image: {
@@ -1037,7 +974,7 @@ export type MENU_NAV_QUERY_RESULT = Array<{
     title: string | null;
     slug: string;
     backgroundColor: "beige" | "blue" | "brown" | "coolGrey" | "darkNavy" | "green" | "lightNavy" | "mediumNavy" | "warmGrey" | "yellow" | null;
-    titleTextColor: "white" | "yellow" | null;
+    titleTextColor: null;
   }> | null;
 }>;
 
@@ -1067,7 +1004,7 @@ export type MENU_PAGE_QUERY_RESULT = {
     title: string | null;
     slug: string | null;
     backgroundColor: "beige" | "blue" | "brown" | "coolGrey" | "darkNavy" | "green" | "lightNavy" | "mediumNavy" | "warmGrey" | "yellow" | null;
-    titleTextColor: "white" | "yellow" | null;
+    titleTextColor: null;
     sections: Array<{
       _key: string;
       _type: "menuSection";
@@ -1257,7 +1194,7 @@ declare global {
   interface SanityQueries {
     "\n    *[\n        _type == \"blogPost\" &&\n        slug.current == $slug\n    ] [0] {\n        _id,\n        title,\n        \"slug\": slug.current,\n        author,\n        publishedDate,\n        \"categories\": coalesce(categories, []),\n\n        mainMedia {\n            mediaType,\n\n            image {\n                alt,\n                crop,\n                hotspot,\n                asset-> {\n                    _id,\n                    url,\n                    metadata {\n                        dimensions\n                    }\n                }\n            },\n\n            video {\n                asset-> {\n                    _id,\n                    assetId,\n                    playbackId,\n                    filename,\n                    status,\n                    \"aspectRatio\": data.aspect_ratio,\n                    \"duration\": data.duration\n                }\n            }\n        },\n\n        featuredText,\n\n        content[] {\n            ...,\n\n            _type == \"postImage\" => {\n                media {\n        mediaType,\n        image {\n            alt,\n            crop,\n            hotspot,\n            asset-> {\n                _id,\n                url,\n                metadata {\n                    dimensions\n                }\n            }\n        },\n        video {\n            asset-> {\n                _id,\n                assetId,\n                playbackId,\n                filename,\n                status,\n                \"aspectRatio\": data.aspect_ratio,\n                \"duration\": data.duration\n            }\n        }\n    }\n},\n\n            _type == \"imageDiptych\" => {\n                image1 {\n                    alt,\n                    crop,\n                    hotspot,\n                    asset-> {\n                        _id,\n                        url,\n                        metadata {\n                            dimensions\n                        }\n                    }\n                },\n                image2 {\n                    alt,\n                    crop,\n                    hotspot,\n                    asset-> {\n                        _id,\n                        url,\n                        metadata {\n                            dimensions\n                        }\n                    }\n                }\n            }\n        },\n\n        credits,\n\n        relatedStories[]-> {\n            _id,\n            title,\n            \"slug\": slug.current,\n            author,\n            publishedDate,\n            \"categories\": coalesce(categories, []),\n            mainMedia {\n                mediaType,\n\n                image {\n                    alt,\n                    crop,\n                    hotspot,\n                    asset-> {\n                        _id,\n                        url,\n                        metadata {\n                        dimensions\n                        }\n                    }\n                },\n\n                video {\n                    asset-> {\n                        _id,\n                        assetId,\n                        playbackId,\n                        filename,\n                        status,\n                        \"aspectRatio\": data.aspect_ratio,\n                        \"duration\": data.duration\n                    }\n                }\n            }\n        \n        }\n    }\n": BLOG_POST_QUERY_RESULT;
     "\n    *[\n        _type == \"blogPost\" &&\n        defined(slug.current)\n    ] | order(publishedDate desc) {\n        _id,\n        title,\n        \"slug\": slug.current,\n        author,\n        publishedDate,\n        \"categories\": coalesce(categories, []),\n\n                mainMedia {\n            mediaType,\n\n            image {\n                alt,\n                crop,\n                hotspot,\n                asset-> {\n                    _id,\n                    url,\n                    metadata {\n                        dimensions\n                    }\n                }\n            },\n\n            video {\n                asset-> {\n                    _id,\n                    assetId,\n                    playbackId,\n                    filename,\n                    status,\n                    \"aspectRatio\": data.aspect_ratio,\n                    \"duration\": data.duration\n                }\n            }\n        }\n    }\n": BLOG_OVERVIEW_QUERY_RESULT;
-    "\n    *[ _type == \"storiesPage\" ][0] {\n        _id,\n        englishTitle,\n        koreanTitle,\n        topBanner {\n            mediaType,\n\n            image {\n                alt,\n                crop,\n                hotspot,\n                asset-> {\n                    _id,\n                    url,\n                    metadata {\n                        dimensions\n                    }\n                }\n            },\n\n            video {\n                asset-> {\n                    _id,\n                    assetId,\n                    playbackId,\n                    filename,\n                    status,\n                    \"aspectRatio\": data.aspect_ratio,\n                    \"duration\": data.duration\n                }\n            }\n\n        },\n        playlistCards[]{\n\t        _key,\n          cardTitle,\n          title,\n          author,\n\t        backgroundColor,\n\t        textColor,\n\t        image,\n\t        spotifyUrl\n        }\n    }\n": STORIES_PAGE_QUERY_RESULT;
+    "\n    *[_type == \"storiesPage\" && _id == \"storiesPage\"][0] {\n        _id,\n        englishTitle,\n        koreanTitle,\n        topBanner {\n            mediaType,\n\n            image {\n                alt,\n                crop,\n                hotspot,\n                asset-> {\n                    _id,\n                    url,\n                    metadata {\n                        dimensions\n                    }\n                }\n            },\n\n            video {\n                asset-> {\n                    _id,\n                    assetId,\n                    playbackId,\n                    filename,\n                    status,\n                    \"aspectRatio\": data.aspect_ratio,\n                    \"duration\": data.duration\n                }\n            }\n\n        },\n        playlistCards[]{\n\t        _key,\n          cardTitle,\n          title,\n          author,\n\t        backgroundColor,\n\t        textColor,\n\t        image,\n\t        spotifyUrl\n        }\n    }\n": STORIES_PAGE_QUERY_RESULT;
     "\n    *[_type == \"location\"] | order(_createdAt asc) {\n        _id,\n        name,\n        \"slug\": slug.current,\n        locationType,\n\n        images[] {\n            _key,\n            alt,\n            crop,\n            hotspot,\n            asset-> {\n                _id,\n                url,\n                metadata {\n                    dimensions\n                }\n            }\n        },\n\n        description,\n\n        hours[] {\n            _key,\n            days,\n            times,\n        },\n\n        address,\n        mapsUrl,\n        phone,\n        reservationUrl,\n        additionalInformation,\n    }\n": LOCATIONS_PAGE_QUERY_RESULT;
     "\n    *[_type == \"location\"] | order(_createdAt asc) {\n        _id,\n        name,\n        \"slug\": slug.current,\n        locationType,\n        \"addressText\": pt::text(address),\n        mapsUrl,\n    }\n": LOCATIONS_NAV_QUERY_RESULT;
     "\n  *[_type == \"newsletterCard\"][0]{\n    headline,\n    backgroundColor,\n    textColor,\n    image,\n    heroVideo{\n      asset->{playbackId, assetId}\n    }\n  }\n": NEWSLETTER_CARD_QUERY_RESULT;

@@ -235,7 +235,7 @@
 
 <svelte:body onmouseleave={() => (openDropdown = null)} />
 <svelte:head><link rel="icon" type="image/jpeg" href={favicon} /></svelte:head>
-<div class="flex min-h-dvh flex-col relative">
+<div class="site-entry flex min-h-dvh flex-col relative">
 	<div
 		class="pointer-events-none fixed inset-x-0 top-0 z-31 h-[60px] bg-jade-white transition-opacity duration-400 linear"
 		class:opacity-0={heroHeader}

@@ -19,7 +19,7 @@
 			class="grid grid-cols-[1fr_70px] gap-md-3 px-[15px] trim-cap
 				sm:grid-cols-[320px_80px] sm:px-0"
 		>
-			<p class="small-serif small-caps text-ash">{note.description}</p>
+			<p class="col-span-2 small-serif small-caps text-ash">{note.description}</p>
 		</div>
 	</div>
 {/if}

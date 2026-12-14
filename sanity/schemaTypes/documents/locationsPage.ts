@@ -7,7 +7,8 @@ export const locationsPage = defineType({
   fields: [
     defineField({
       name: 'info',
-      title: 'Info',
+      title: 'Locations Paragraph',
+      description: 'Locations paragraph prefaces all location modules.',
       type: 'simplePortableText',
       validation: (rule) => rule.required(),
     }),

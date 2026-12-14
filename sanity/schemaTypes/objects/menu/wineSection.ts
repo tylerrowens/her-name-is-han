@@ -9,6 +9,7 @@ export const wineSection = defineType({
     defineField({
       name: 'title',
       title: 'Heading',
+      description: 'Subsection heading.',
       type: 'string',
       initialValue: 'Wine',
       validation: (rule) => rule.required().error('Enter a heading.'),
@@ -17,7 +18,7 @@ export const wineSection = defineType({
       name: 'subsections',
       title: 'Wine Subsections',
       type: 'array',
-      description: 'Add and arrange Red, White, Sparkling, and other groups.',
+      description: 'Creates a titled sub-section within the wine section. Example: Red, White, Sparkling, Etc.',
       of: [
         defineArrayMember({type: 'wineSubsection'}),
       ],
@@ -28,7 +29,7 @@ export const wineSection = defineType({
       name: 'images',
       title: 'Images',
       type: 'array',
-      description: 'Displayed after this wine group, in this order.',
+      description: 'Images are displayed at the bottom of the subsection. Note: Drag to reorder.',
       of: [
         defineArrayMember({type: 'menuImage'}),
         defineArrayMember({type: 'menuImageDiptych'}),

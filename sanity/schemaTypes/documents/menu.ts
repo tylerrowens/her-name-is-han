@@ -10,21 +10,21 @@ export const menu = defineType({
       name: 'internalTitle',
       title: 'Internal Name',
       type: 'string',
-      description: 'For Studio only. For example: Nomad — Dinner.',
+      description: 'Note: This name is for internal organization only. (Format: Location, Meal)',
       validation: (rule) => rule.required().error('Enter an internal name.'),
     }),
     defineField({
       name: 'title',
       title: 'Display Title',
       type: 'string',
-      description: 'Displayed in navigation. For example: Dinner.',
+      description: 'Note: This title appears on site as user navigation. (Format: Meal)',
       validation: (rule) => rule.required().error('Enter a display title.'),
     }),
     defineField({
       name: 'slug',
       title: 'Meal URL Slug',
       type: 'slug',
-      description: 'For example: dinner, lunch, or drinks-desserts.',
+      description: 'Click Generate.',
       options: {
         source: 'title',
         maxLength: 80,
@@ -87,19 +87,9 @@ export const menu = defineType({
       },
     }),
     defineField({
-      name: 'titleTextColor',
-      title: 'Menu card text color',
-      type: 'string',
-      options: {
-        list: [
-          {title: 'White', value: 'white'},
-          {title: 'Yellow', value: 'yellow'},
-        ],
-      },
-    }),
-    defineField({
       name: 'sections',
       title: 'Menu Sections',
+      description: 'Each main section item creates a left hand title and right side list.',
       type: 'array',
       of: [defineArrayMember({type: 'menuSection'})],
       validation: (rule) => rule.required().min(1).error('Add at least one menu section.'),

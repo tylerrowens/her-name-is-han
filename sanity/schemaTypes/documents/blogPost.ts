@@ -15,6 +15,7 @@ export const blogPost = defineType({
     defineField({
       name: 'slug',
       title: 'Slug',
+      description: 'Click Generate.',
       type: 'slug',
       options: {
         source: 'title',
@@ -63,12 +64,14 @@ export const blogPost = defineType({
     defineField({
       name: 'featuredText',
       title: 'Featured Text',
+      description: 'Note: Add line breaks as they should appear on site.',
       type: 'simplePortableText',
       validation: (rule) => rule.required().error('Enter a featured text.'),
     }),
     defineField({
       name: 'content',
       title: 'Post Content',
+      description: 'Each item adds a content module to the blog post.',
       type: 'array',
       of: [
         defineArrayMember({type: 'textBlock'}),
@@ -85,19 +88,6 @@ export const blogPost = defineType({
       name: 'credits',
       title: 'Credits',
       type: 'creditsBlock',
-    }),
-    defineField({
-      name: 'relatedStories',
-      title: 'Related Stories',
-      type: 'array',
-      description: 'Stories displayed at the bottom of this post.',
-      of: [
-        defineArrayMember({
-          type: 'reference',
-          to: [{type: 'blogPost'}],
-        }),
-      ],
-      validation: (rule) => rule.unique().max(3),
     }),
   ],
 

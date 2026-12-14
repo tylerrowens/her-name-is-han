@@ -9,13 +9,15 @@ export const location = defineType({
     defineField({
       name: 'name',
       title: 'Location Name',
+      description: 'Location name is displayed in drop down menu and locations page.',
       type: 'string',
       validation: (Rule) => Rule.required().error('Add a location name.'),
     }),
 
     defineField({
       name: 'locationType',
-      title: 'locationType',
+      title: 'Location Type',
+      description: 'Note: This information is not currently displayed on site.',
       type: 'array',
       of: [
         defineArrayMember({
@@ -30,12 +32,12 @@ export const location = defineType({
         ],
         layout: 'grid',
       },
-      validation: (rule) => rule.required().max(1).error('Select only one category.'),
     }),
 
     defineField({
       name: 'slug',
       title: 'Slug',
+      description: 'Click Generate.',
       type: 'slug',
       options: {
         source: 'name',
@@ -47,6 +49,7 @@ export const location = defineType({
     defineField({
       name: 'images',
       title: 'Image Carousel',
+      description: 'Each item creates a slide in the locations page carousel. (Suggested max length: 5 items).',
       type: 'array',
       of: [
         defineArrayMember({
@@ -148,7 +151,7 @@ export const location = defineType({
       title: 'Menus',
       type: 'array',
       description:
-        'Arrange menus in navigation order. The first is the default. Leave empty for locations without menus.',
+        'Click add item to link corresponding location menus. Note: Drag to reorder.',
       of: [
         defineArrayMember({
           type: 'reference',

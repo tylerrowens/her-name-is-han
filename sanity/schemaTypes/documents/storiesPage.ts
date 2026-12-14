@@ -7,16 +7,6 @@ export const storiesPage = defineType({
 
   fields: [
     defineField({
-      name: 'englishTitle',
-      title: 'English Title',
-      type: 'string',
-    }),
-    defineField({
-      name: 'koreanTitle',
-      title: 'Korean Title',
-      type: 'string',
-    }),
-    defineField({
       name: 'topBanner',
       title: 'Top Banner',
       type: 'mainMedia',
@@ -25,6 +15,7 @@ export const storiesPage = defineType({
     defineField({
       name: 'playlistCards',
       title: 'Playlist Cards',
+      description: 'Note: Section only accepts 3 items. Delete old items before adding new ones.',
       type: 'array',
       validation: (rule) => rule.required().length(3).error('Add exactly three playlist cards.'),
       of: [
@@ -107,7 +98,7 @@ export const storiesPage = defineType({
           ],
           preview: {
             select: {
-              title: 'backgroundColor',
+              title: 'cardTitle',
               media: 'image',
             },
           },
@@ -115,4 +106,9 @@ export const storiesPage = defineType({
       ],
     }),
   ],
+  preview: {
+    prepare() {
+      return {title: 'Stories Page'}
+    },
+  },
 })

@@ -31,6 +31,7 @@ export const menuItem = defineType({
     defineField({
       name: 'addons',
       title: 'Add-ons and Variations',
+      description: 'Each add on creates an additional title and price under item.',
       type: 'array',
       of: [defineArrayMember({type: 'menuAddon'})],
     }),

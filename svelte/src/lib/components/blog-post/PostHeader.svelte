@@ -37,7 +37,7 @@
 	</div>
 
 	<div
-		class="flex flex-col text-center sm:text-left sm:flex-row justify-center gap-xs-3 sm:gap-[200px] my-lg-5"
+		class="flex flex-col text-center sm:text-left sm:flex-row sm:items-baseline justify-center gap-xs-3 sm:gap-[200px] my-lg-5"
 	>
 		<p class="nav-serif sm:body-serif"><span class="small-caps">By</span> {post.author}</p>
 		<div>
@@ -63,7 +63,6 @@
 					</time>
 				</p>
 			{/if}
-			<p class="hidden sm:block small-serif small-caps">{categoryList}</p>
 		</div>
 	</div>
 	<div class="flex flex-row justify-center">

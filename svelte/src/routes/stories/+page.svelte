@@ -117,8 +117,8 @@
 				class="absolute inset-0 z-10 flex items-center justify-center text-jade-white text-center"
 			>
 				<div class="text-center">
-					<p class="nav-serif trim-cap small-caps">{data.storiesPage?.englishTitle}</p>
-					<p class="font-korean text-[14px] trim-cap pt-xs-3">{data.storiesPage?.koreanTitle}</p>
+					<p class="nav-serif trim-cap small-caps">Stories</p>
+					<p class="font-korean text-[14px] trim-cap pt-xs-3">스토리</p>
 				</div>
 			</div>
 			<Media media={data.storiesPage?.topBanner ?? null} loading="eager" fetchpriority="high" />

@@ -8,6 +8,7 @@ export const creditsBlock = defineType({
     defineField({
       name: 'credits',
       title: 'Credits',
+      description: 'Each item creates a credit title and name',
       type: 'array',
       of: [
         defineArrayMember({
@@ -51,6 +52,7 @@ export const creditsBlock = defineType({
     defineField({
       name: 'additionalInfo',
       title: 'Additional Information',
+      description: 'Additional Information is displayed under credits in the same style. Intended for longer descriptions or explinations.',
       type: 'text',
     }),
   ],

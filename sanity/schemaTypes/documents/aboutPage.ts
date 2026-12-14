@@ -13,14 +13,15 @@ export const aboutPage = defineType({
     }),
     defineField({
       name: 'story',
-      title: 'Our Story',
-      type: 'array',
-      of: [defineArrayMember({type: 'block'})],
+      title: 'Our Story Paragraph',
+      description: 'Note: Add line breaks as they should appear on site.',
+      type: 'simplePortableText',
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'cards',
       title: 'Press Cards',
+      description: 'Each item creates a stacking card.',
       type: 'array',
       of: [
         defineArrayMember({type: 'fullQuoteCard'}),
@@ -29,4 +30,9 @@ export const aboutPage = defineType({
       ],
     }),
   ],
+  preview: {
+    prepare() {
+      return {title: 'About Page'}
+    },
+  },
 })

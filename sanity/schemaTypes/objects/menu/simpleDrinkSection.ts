@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const simpleDrinkSection = defineType({
   name: 'simpleDrinkSection',
-  title: 'Drink Items (No Description)',
+  title: 'Food / Drink Items (Without Description)',
   type: 'object',
 
   fields: [
@@ -10,11 +10,12 @@ export const simpleDrinkSection = defineType({
       name: 'title',
       title: 'Heading',
       type: 'string',
-      description: 'Optional. For example: Soups or Meat & Seafood.',
+      description: 'Subsection heading.',
     }),
     defineField({
       name: 'items',
       title: 'Items',
+      description: 'Each item creates an item within the subsection. Note: Drag to reorder.',
       type: 'array',
       of: [defineArrayMember({type: 'drinkItem'})],
       validation: (rule) => rule.required().min(1).error('Add at least one menu item.'),

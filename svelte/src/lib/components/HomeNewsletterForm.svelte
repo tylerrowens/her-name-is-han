@@ -97,7 +97,7 @@
 		/>
 	{/if}
 
-	<h2 id="newsletter-heading" class="body-serif trim-cap mt-sm-3 text-pretty">
+	<h2 id="newsletter-heading" class="body-serif trim-cap md-card:mt-sm-3 text-pretty">
 		{card.headline}
 	</h2>
 

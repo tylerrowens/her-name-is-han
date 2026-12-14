@@ -73,7 +73,7 @@
 			<p class="body-serif sm:card-serif small-caps text-center">
 				{data.aboutPage.headline}
 			</p>
-			<div class="nav-serif text-justify text-balance text-pretty">
+			<div class="nav-serif text-center">
 				<PortableText value={data.aboutPage.story ?? []} />
 			</div>
 		</div>
@@ -83,11 +83,19 @@
 		>
 			<div class="flex flex-col">
 				<p class="small-caps">Contact</p>
-				<p class="underline underline-offset-5">hernameishan@handhospitality.com</p>
+				<a
+					class="underline underline-offset-5 transition-colors duration-200 ease-out hover:text-ash"
+					href="mailto:hernameishan@handhospitality.com">hernameishan@handhospitality.com</a
+				>
 			</div>
 			<div class="flex flex-col">
 				<p class="small-caps">Instagram</p>
-				<p class="underline underline-offset-5">@hernameishan</p>
+				<a
+					class="underline underline-offset-5 transition-colors duration-200 ease-out hover:text-ash"
+					href="https://www.instagram.com/hernameishan/?hl=en"
+					target="_blank"
+					rel="noreferrer">@hernameishan</a
+				>
 			</div>
 		</div>
 	</section>

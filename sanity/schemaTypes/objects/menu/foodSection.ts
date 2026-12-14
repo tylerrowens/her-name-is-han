@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const foodSection = defineType({
   name: 'foodSection',
-  title: 'Food / General Items',
+  title: 'Food / Drink Items (With Description)',
   type: 'object',
 
   fields: [
@@ -10,11 +10,12 @@ export const foodSection = defineType({
       name: 'title',
       title: 'Heading',
       type: 'string',
-      description: 'Optional. For example: Soups or Meat & Seafood.',
+      description: 'Subsection heading.',
     }),
     defineField({
       name: 'items',
       title: 'Items',
+      description: 'Each item creates an item within the subsection. Note: Drag to reorder.',
       type: 'array',
       of: [
         defineArrayMember({type: 'menuItem'}),
@@ -26,7 +27,7 @@ export const foodSection = defineType({
       name: 'images',
       title: 'Images',
       type: 'array',
-      description: 'Displayed after this group’s items, in this order.',
+      description: 'Images are displayed at the bottom of the subsection. Note: Drag to reorder.',
       of: [
         defineArrayMember({type: 'menuImage'}),
         defineArrayMember({type: 'menuImageDiptych'}),
@@ -41,7 +42,6 @@ export const foodSection = defineType({
     prepare({title}) {
       return {
         title: title || 'Food group without heading',
-        subtitle: 'Food / General Items',
       }
     },
   },

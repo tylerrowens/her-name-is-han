@@ -7,6 +7,9 @@
 	let { data }: { data: PageData } = $props();
 	let now = $state<Date | null>(null);
 	let playbackId = $derived(data.newsletterCard?.heroVideo?.asset?.playbackId);
+	let posterUrl = $derived(
+		playbackId ? `https://image.mux.com/${playbackId}/thumbnail.webp?time=0` : null
+	);
 
 	onMount(() => {
 		now = new Date();
@@ -42,6 +45,12 @@
 		isWiggling = true;
 	}
 </script>
+
+<svelte:head>
+	{#if posterUrl}
+		<link rel="preload" as="image" href={posterUrl} fetchpriority="high" />
+	{/if}
+</svelte:head>
 
 <section
 	class="grid relative h-[100dvh] w-full grid-rows-[auto_minmax(0,1fr)] gap-[30px] pt-[100px] pb-[30px]"
@@ -94,13 +103,13 @@
 			page-x sm:px-[90px]
 			[--media-object-fit:contain] [--media-object-position:center_bottom]"
 			playback-id={playbackId}
-			poster={`https://image.mux.com/${playbackId}/thumbnail.webp?time=0`}
+			poster={posterUrl}
 			stream-type="on-demand"
 			autoplay="muted"
 			muted
 			playsinline
 			loop
-			preload="metadata"
+			preload="auto"
 		></mux-video>
 	{/if}
 </section>

@@ -103,6 +103,16 @@ body {
 	}
 }
 
+.site-entry {
+	animation: fade-in 0.4s cubic-bezier(0.33, 1, 0.68, 1) 0.4s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-entry {
+		animation: none;
+	}
+}
+
 @theme {
 	--font-serif: 'Otto Regular', serif;
 	--font-stamp: 'Fresco Stamp', monospace;
@@ -128,7 +138,7 @@ body {
 	--spacing-xs-2: 5px;
 
 	/* COLORS */
-	--color-jade-white: #FEFFF5;
+	--color-jade-white: #fefff5;
 	--color-jjokbit: #061638;
 	--color-winter-sea: #c0fff4;
 	--color-gochujang: #620000;

@@ -19,7 +19,8 @@ export const drinkItem = defineType({
     }),
     defineField({
       name: 'simpleInfo',
-      title: 'Size / Serving',
+      title: 'Size / Serving / Etc.',
+      description: 'Note: Intended for short factual information.',
       type: 'string',
     }),
     defineField({
