@@ -419,9 +419,10 @@
 				class="page-x absolute inset-x-0 top-[15px] bottom-[15px] sm:bottom-[50px] sm:top-[50px] grid grid-cols-1 sm:grid-cols-[1fr_500px] grid-rows-[auto_1fr] sm:grid-rows-1 items-end gap-md-4 text-ash nav-serif"
 			>
 				<div
-					class="flex h-full flex-col gap-0 sm:gap-[70px]
-	justify-between footer-break:flex-row footer-break:items-end
-	footer-break:justify-start order-2 sm:order-1"
+					class="flex h-full flex-col justify-between
+					footer-break:flex-row footer-break:items-end
+					footer-break:justify-start footer-break:gap-[70px]
+					order-2 sm:order-1"
 				>
 					<div class="flex flex-1 items-center justify-center sm:block sm:flex-none">
 						<div class="flex flex-col text-center sm:text-left">
@@ -457,32 +458,34 @@
 							{/if}
 						</div>
 					</div>
-					<div class="small-serif sm:nav-serif">
-						<p class="small-caps pb-sm-3">Connect with us</p>
-
-						<dl class="inline-grid grid-cols-[max-content_max-content] gap-x-md-3">
-							<dt class="small-caps">Social</dt>
-							<dd>
+					<div class="flex flex-col gap-0 footer-break:flex-row footer-break:gap-[70px]">
+						<div class="small-serif sm:nav-serif">
+							<div class="flex flex-col items-start">
 								<a
-									class="transition-colors duration-200 ease-out hover:text-jade-white underline underline-offset-5"
+									class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
 									href="https://www.instagram.com/hernameishan/?hl=en"
 									target="_blank"
-									rel="noreferrer"
+									rel="noreferrer">Instagram</a
 								>
-									Instagram
-								</a>
-							</dd>
-
-							<dt class="small-caps">Contact</dt>
-							<dd>
 								<a
-									class="transition-colors duration-200 ease-out hover:text-jade-white underline underline-offset-5"
-									href="mailto:hernameishan@handhospitality.com"
+									class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
+									href="mailto:hernameishan@handhospitality.com">Contact</a
 								>
-									hernameishan@handhospitality.com
-								</a>
-							</dd>
-						</dl>
+							</div>
+						</div>
+
+						<div class="small-serif sm:nav-serif">
+							<div class="flex flex-col items-start">
+								<a
+									class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
+									href="/privacy">Privacy/Accessibility</a
+								>
+								<a
+									class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
+									href="/ordering">Shipping/Returns</a
+								>
+							</div>
+						</div>
 					</div>
 				</div>
 

@@ -37,6 +37,7 @@ const structure: StructureResolver = (S) => {
       singletonWithPreview('locationsPage', '/locations'),
       singletonWithPreview('aboutPage', '/about'),
       singletonWithPreview('storiesPage', '/stories'),
+      singletonWithPreview('sitePolicies', '/privacy'),
     ])
 }
 
@@ -54,6 +55,6 @@ export default defineConfig({
   },
 
   document: {
-    singletons: ['newsletterCard', 'storiesPage', 'aboutPage', 'locationsPage'],
+    singletons: ['newsletterCard', 'storiesPage', 'aboutPage', 'locationsPage', 'sitePolicies'],
   },
 })

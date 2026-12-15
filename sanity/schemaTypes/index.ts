@@ -5,6 +5,7 @@ import {menu} from './documents/menu'
 import {newsletterCard} from './documents/newsletterCard'
 import {aboutPage} from './documents/aboutPage'
 import {locationsPage} from './documents/locationsPage'
+import {sitePolicies} from './documents/sitePolicies'
 
 import {creditsBlock} from './objects/creditsBlock'
 import {imageDiptych} from './objects/imageDiptych'
@@ -43,6 +44,7 @@ export const schemaTypes = [
   newsletterCard,
   aboutPage,
   locationsPage,
+  sitePolicies,
   creditsBlock,
   imageDiptych,
   ingredientsBlock,

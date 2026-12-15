@@ -521,3 +521,12 @@ export const LOCATIONS_PAGE_INFO_QUERY = defineQuery(`
       info
     }
   `);
+
+export const SITE_POLICIES_QUERY = defineQuery(`
+    *[_id == "sitePolicies"][0]{
+      privacyText,
+      privacyUpdated,
+      shippingText,
+      shippingUpdated
+    }
+  `);
