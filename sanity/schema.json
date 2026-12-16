@@ -2878,6 +2878,13 @@
                 },
                 "optional": true
               },
+              "publishedDate": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
               "backgroundColor": {
                 "type": "objectAttribute",
                 "value": {
@@ -3020,6 +3027,14 @@
                       }
                     }
                   }
+                },
+                "optional": true
+              },
+              "gridMedia": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "inline",
+                  "name": "mainMedia"
                 },
                 "optional": true
               },

@@ -7,5 +7,22 @@ export const load: PageServerLoad = async ({ locals }) => {
 		locals.sanity.client.fetch(STORIES_PAGE_QUERY)
 	]);
 
-	return { blogPosts, storiesPage };
+	const gridItems = [
+		...blogPosts.map((post) => ({
+			kind: 'blog' as const,
+			key: post._id,
+			publishedDate: post.publishedDate,
+			categories: post.categories,
+			post
+		})),
+		...(storiesPage?.playlistCards ?? []).map((playlist) => ({
+			kind: 'playlist' as const,
+			key: `playlist-${playlist._key}`,
+			publishedDate: playlist.publishedDate,
+			categories: ['playlist'],
+			playlist
+		}))
+	].sort((a, b) => (b.publishedDate ?? '').localeCompare(a.publishedDate ?? ''));
+
+	return { blogPosts, storiesPage, gridItems };
 };

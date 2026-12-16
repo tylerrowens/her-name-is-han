@@ -3,6 +3,7 @@
 	import { headerHeroContext, type ReportHeaderHero } from '$lib/nav/header-hero-context';
 	import type { PageData } from './$types';
 	import BlogCard from '$lib/components/blog-main/BlogCard.svelte';
+	import PlaylistGridCard from '$lib/components/blog-main/PlaylistGridCard.svelte';
 	import PlaylistCard from '$lib/components/blog-main/PlaylistCard.svelte';
 	import Media from '$lib/components/Media.svelte';
 	import Swiper from 'swiper';
@@ -33,36 +34,36 @@
 		};
 	});
 
-	const categories = [
-		{ label: 'All', value: 'all', count: data.blogPosts.length },
+	let categories = $derived([
+		{ label: 'All', value: 'all', count: data.gridItems.length },
 		{
 			label: 'Features',
 			value: 'feature',
-			count: data.blogPosts.filter((post) => post.categories?.includes('feature')).length
+			count: data.gridItems.filter((item) => item.categories.includes('feature')).length
 		},
 		{
 			label: 'News',
 			value: 'news',
-			count: data.blogPosts.filter((post) => post.categories?.includes('news')).length
+			count: data.gridItems.filter((item) => item.categories.includes('news')).length
 		},
 		{
 			label: 'Recipes',
 			value: 'recipe',
-			count: data.blogPosts.filter((post) => post.categories?.includes('recipe')).length
+			count: data.gridItems.filter((item) => item.categories.includes('recipe')).length
 		},
 		{
 			label: 'Playlists',
 			value: 'playlist',
-			count: data.blogPosts.filter((post) => post.categories?.includes('playlist')).length
+			count: data.gridItems.filter((item) => item.categories.includes('playlist')).length
 		}
-	] as const;
+	]);
 
 	let selectedCategory = $state<string>('all');
 
-	let filteredPosts = $derived(
+	let filteredItems = $derived(
 		selectedCategory === 'all'
-			? data.blogPosts
-			: data.blogPosts.filter((post) => post.categories?.includes(selectedCategory))
+			? data.gridItems
+			: data.gridItems.filter((item) => item.categories.includes(selectedCategory))
 	);
 
 	let recipePosts = $derived(data.blogPosts.filter((post) => post.categories?.includes('recipe')));
@@ -149,8 +150,12 @@
 		<div
 			class="page-x grid grid-cols-1 gap-x-md-4 gap-y-lg-4 pt-lg-4 sm:grid-cols-3 lg:mx-lg-5 xl:mx-lg-6 xxl:mx-[400px]"
 		>
-			{#each filteredPosts as post (post._id)}
-				<BlogCard {post} />
+			{#each filteredItems as item (item.key)}
+				{#if item.kind === 'blog'}
+					<BlogCard post={item.post} />
+				{:else}
+					<PlaylistGridCard playlist={item.playlist} />
+				{/if}
 			{/each}
 		</div>
 	</div>

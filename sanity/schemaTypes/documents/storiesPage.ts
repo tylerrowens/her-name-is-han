@@ -43,6 +43,12 @@ export const storiesPage = defineType({
               validation: (rule) => rule.required().error('Add an author.'),
             }),
             defineField({
+              name: 'publishedDate',
+              title: 'Published Date',
+              type: 'date',
+              validation: (rule) => rule.required().error('Add date.'),
+            }),
+            defineField({
               name: 'backgroundColor',
               title: 'Background Color',
               type: 'string',
@@ -90,8 +96,14 @@ export const storiesPage = defineType({
               validation: (rule) => rule.required(),
             }),
             defineField({
+              name: 'gridMedia',
+              title: 'Grid Media',
+              description: 'Optional for the Stories grid, uses the album artwork if left empty.',
+              type: 'mainMedia',
+            }),
+            defineField({
               name: 'spotifyUrl',
-              title: 'Spotify Link',
+              title: 'Playlist Link',
               type: 'url',
               validation: (Rule) => Rule.required().uri({scheme: ['http', 'https']}),
             }),
