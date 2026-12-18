@@ -266,11 +266,9 @@
 						</button>
 					</div>
 					<p class="trim-cap small-serif text-ash">
-						After successfully placing an order you will receive an email confirming that your
-						purchase was processed. Once your order has shipped you will receive a second email with
-						a confirmation of shipment that includes a tracking number that can be used to track
-						your package. Please allow 1-3 business days for processing. During the holidays (Dec
-						1-Jan 10) please allow up to 7 business days for processing.
+						We currently ship merchandise within the United States. Shipping methods, charges, and
+						estimated delivery dates are shown at checkout. When tracking is available, we’ll email
+						it after your order ships. Read our Shipping & Returns policy for more information.
 					</p>
 				</div>
 			</div>
