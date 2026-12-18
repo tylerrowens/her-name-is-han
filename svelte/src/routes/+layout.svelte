@@ -234,7 +234,16 @@
 </script>
 
 <svelte:body onmouseleave={() => (openDropdown = null)} />
-<svelte:head><link rel="icon" type="image/jpeg" href={favicon} /></svelte:head>
+<svelte:head
+	><link rel="icon" type="image/jpeg" href={favicon} />
+	<meta property="og:title" content="Her name is Han" />
+	<meta property="og:description" content="Korean comfort food, made of memory." />
+	<meta property="og:image" content="https://her-name-is-han.vercel.app/images/og-image.jpg" />
+	<meta
+		property="og:image:alt"
+		content="Her name is Han. Korean comfort food, made of memory."
+	/></svelte:head
+>
 <div class="site-entry flex min-h-dvh flex-col relative">
 	<div
 		class="pointer-events-none fixed inset-x-0 top-0 z-31 h-[60px] bg-jade-white transition-opacity duration-400 linear"
