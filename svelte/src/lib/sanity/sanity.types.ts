@@ -364,7 +364,7 @@ export type Menu = {
   internalTitle?: string;
   title?: string;
   slug?: Slug;
-  backgroundColor?: "brown" | "beige" | "coolGrey" | "warmGrey" | "lightNavy" | "mediumNavy" | "darkNavy" | "yellow" | "green" | "blue";
+  backgroundColor?: "beige" | "coolGrey" | "warmGrey" | "yellow" | "green" | "blue";
   sections?: Array<{
     _key: string;
   } & MenuSection>;
@@ -1026,7 +1026,7 @@ export type MENU_NAV_QUERY_RESULT = Array<{
     _id: string;
     title: string | null;
     slug: string;
-    backgroundColor: "beige" | "blue" | "brown" | "coolGrey" | "darkNavy" | "green" | "lightNavy" | "mediumNavy" | "warmGrey" | "yellow" | null;
+    backgroundColor: "beige" | "blue" | "coolGrey" | "green" | "warmGrey" | "yellow" | null;
     titleTextColor: null;
   }> | null;
 }>;
@@ -1056,7 +1056,7 @@ export type MENU_PAGE_QUERY_RESULT = {
     _id: string;
     title: string | null;
     slug: string | null;
-    backgroundColor: "beige" | "blue" | "brown" | "coolGrey" | "darkNavy" | "green" | "lightNavy" | "mediumNavy" | "warmGrey" | "yellow" | null;
+    backgroundColor: "beige" | "blue" | "coolGrey" | "green" | "warmGrey" | "yellow" | null;
     titleTextColor: null;
     sections: Array<{
       _key: string;

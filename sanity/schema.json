@@ -2444,10 +2444,6 @@
           "of": [
             {
               "type": "string",
-              "value": "brown"
-            },
-            {
-              "type": "string",
               "value": "beige"
             },
             {
@@ -2457,18 +2453,6 @@
             {
               "type": "string",
               "value": "warmGrey"
-            },
-            {
-              "type": "string",
-              "value": "lightNavy"
-            },
-            {
-              "type": "string",
-              "value": "mediumNavy"
-            },
-            {
-              "type": "string",
-              "value": "darkNavy"
             },
             {
               "type": "string",

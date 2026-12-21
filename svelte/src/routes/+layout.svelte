@@ -419,89 +419,87 @@
 		{@render children()}
 	</div>
 
-	{#if page.url.pathname !== '/'}
-		<footer
-			class="relative z-30 h-[calc(100dvh_-_60px)] md:h-[700px] sm:h-[307px] w-full overflow-hidden bg-aegean"
-			inert={mobileNavOpen}
+	<footer
+		class="relative z-30 h-[calc(100dvh_-_60px)] md:h-[700px] sm:h-[307px] w-full overflow-hidden bg-aegean"
+		inert={mobileNavOpen}
+	>
+		<div
+			class="page-x absolute inset-x-0 top-[15px] bottom-[15px] sm:bottom-[50px] sm:top-[50px] grid grid-cols-1 sm:grid-cols-[1fr_500px] grid-rows-[auto_1fr] sm:grid-rows-1 items-end gap-md-4 text-ash nav-serif"
 		>
 			<div
-				class="page-x absolute inset-x-0 top-[15px] bottom-[15px] sm:bottom-[50px] sm:top-[50px] grid grid-cols-1 sm:grid-cols-[1fr_500px] grid-rows-[auto_1fr] sm:grid-rows-1 items-end gap-md-4 text-ash nav-serif"
-			>
-				<div
-					class="flex h-full flex-col justify-between
+				class="flex h-full flex-col justify-between
 					footer-break:flex-row footer-break:items-end
 					footer-break:justify-start footer-break:gap-[70px]
 					order-2 sm:order-1"
-				>
-					<div class="flex flex-1 items-center justify-center sm:block sm:flex-none">
-						<div class="flex flex-col text-center sm:text-left">
-							{#if now}
-								<p class="">
-									<span
-										class="font-['Fresco_Stamp'] font-normal text-[15.5px] sm:text-[14.5px] tracking-[1px] pr-[.5px]"
-										>{year}</span
-									><span
-										class="font-['Sun_Batang_Medium'] font-medium text-[12px] sm:text-[11.5px] pr-[10px] relative -top-[1.3px]"
-										>년</span
-									><span
-										class="font-['Fresco_Stamp'] font-normal text-[15.5px] sm:text-[14.5px] tracking-[1px] pr-[.5px]"
-										>{month}</span
-									><span
-										class="font-['Sun_Batang_Medium'] font-medium text-[12px] sm:text-[11.5px] pr-[4.5px] relative -top-[1.3px]"
-										>월</span
-									><span
-										class="font-['Fresco_Stamp'] font-normal text-[15.5px] sm:text-[14.5px] tracking-[1px] pr-[.5px]"
-										>{day}</span
-									><span
-										class="font-['Sun_Batang_Medium'] font-medium text-[12px] sm:text-[11.5px] relative -top-[1.3px]"
-										>일</span
-									>
-								</p>
-								<p class="nav-serif small-caps">
-									{now.toLocaleTimeString('en-US', {
-										hour: 'numeric',
-										minute: '2-digit',
-										hour12: true
-									})}
-								</p>
-							{/if}
-						</div>
-					</div>
-					<div class="flex flex-col gap-0 footer-break:flex-row footer-break:gap-[70px]">
-						<div class="small-serif sm:nav-serif">
-							<div class="flex flex-col items-start">
-								<a
-									class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
-									href="https://www.instagram.com/hernameishan/?hl=en"
-									target="_blank"
-									rel="noreferrer">Instagram</a
+			>
+				<div class="flex flex-1 items-center justify-center sm:block sm:flex-none">
+					<div class="flex flex-col text-center sm:text-left">
+						{#if now}
+							<p class="">
+								<span
+									class="font-['Fresco_Stamp'] font-normal text-[15.5px] sm:text-[14.5px] tracking-[1px] pr-[.5px]"
+									>{year}</span
+								><span
+									class="font-['Sun_Batang_Medium'] font-medium text-[12px] sm:text-[11.5px] pr-[10px] relative -top-[1.3px]"
+									>년</span
+								><span
+									class="font-['Fresco_Stamp'] font-normal text-[15.5px] sm:text-[14.5px] tracking-[1px] pr-[.5px]"
+									>{month}</span
+								><span
+									class="font-['Sun_Batang_Medium'] font-medium text-[12px] sm:text-[11.5px] pr-[4.5px] relative -top-[1.3px]"
+									>월</span
+								><span
+									class="font-['Fresco_Stamp'] font-normal text-[15.5px] sm:text-[14.5px] tracking-[1px] pr-[.5px]"
+									>{day}</span
+								><span
+									class="font-['Sun_Batang_Medium'] font-medium text-[12px] sm:text-[11.5px] relative -top-[1.3px]"
+									>일</span
 								>
-								<a
-									class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
-									href="mailto:hernameishan@handhospitality.com">Contact</a
-								>
-							</div>
-						</div>
-
-						<div class="small-serif sm:nav-serif">
-							<div class="flex flex-col items-start">
-								<a
-									class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
-									href="/privacy">Privacy/Accessibility</a
-								>
-								<a
-									class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
-									href="/ordering">Shipping/Returns</a
-								>
-							</div>
-						</div>
+							</p>
+							<p class="nav-serif small-caps">
+								{now.toLocaleTimeString('en-US', {
+									hour: 'numeric',
+									minute: '2-digit',
+									hour12: true
+								})}
+							</p>
+						{/if}
 					</div>
 				</div>
+				<div class="flex flex-col gap-0 footer-break:flex-row footer-break:gap-[70px]">
+					<div class="small-serif sm:nav-serif">
+						<div class="flex flex-col items-start">
+							<a
+								class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
+								href="https://www.instagram.com/hernameishan/?hl=en"
+								target="_blank"
+								rel="noreferrer">Instagram</a
+							>
+							<a
+								class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
+								href="mailto:hernameishan@handhospitality.com">Contact</a
+							>
+						</div>
+					</div>
 
-				<div class="w-full self-start sm:self-end justify-self-end order-1 sm:order-2">
-					<NewsletterForm />
+					<div class="small-serif sm:nav-serif">
+						<div class="flex flex-col items-start">
+							<a
+								class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
+								href="/privacy">Privacy/Accessibility</a
+							>
+							<a
+								class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
+								href="/ordering">Shipping/Returns</a
+							>
+						</div>
+					</div>
 				</div>
 			</div>
-		</footer>
-	{/if}
+
+			<div class="w-full self-start sm:self-end justify-self-end order-1 sm:order-2">
+				<NewsletterForm />
+			</div>
+		</div>
+	</footer>
 </div>
