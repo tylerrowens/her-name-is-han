@@ -486,7 +486,7 @@
 						<div class="flex flex-col items-start">
 							<a
 								class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
-								href="/privacy">Privacy/Accessibility</a
+								href="/privacy">Privacy/Accessibilityy</a
 							>
 							<a
 								class="small-caps transition-colors duration-200 ease-out hover:text-jade-white"
