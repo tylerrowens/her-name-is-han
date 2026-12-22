@@ -21,20 +21,18 @@
 	{#if section.title}
 		<p class="small-caps text-center body-serif trim-cap">{section.title}</p>
 	{/if}
-
-	<div class="self-center w-full sm:w-auto">
-		<div
-			class="grid grid-cols-[1fr_70px] gap-md-3 px-[15px] trim-cap
+	{#if section.note}
+		<div class="self-center w-full sm:w-auto">
+			<div
+				class="grid grid-cols-[1fr_70px] gap-md-3 px-[15px] trim-cap
 				sm:grid-cols-[320px_80px] sm:px-0"
-		>
-			{#if section.note}
+			>
 				<p class="col-span-2 small-serif small-caps text-ash">
 					{section.note}
 				</p>
-			{/if}
+			</div>
 		</div>
-	</div>
-
+	{/if}
 	{#each section.items ?? [] as item (item._key)}
 		<MenuItem {item} />
 	{/each}
