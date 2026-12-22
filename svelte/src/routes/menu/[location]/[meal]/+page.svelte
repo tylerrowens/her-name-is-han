@@ -37,7 +37,7 @@
 			/>
 			<div
 				style:--section-row={index + 1}
-				class="flex flex-col gap-[65px] sm:col-start-2 sm:row-start-[var(--section-row)]
+				class="flex flex-col gap-[50px] sm:col-start-2 sm:row-start-[var(--section-row)]
 	min-h-[calc(100dvh-var(--menu-offset))] pt-lg-4 pb-lg-5"
 			>
 				{#each section.content ?? [] as group (group._key)}

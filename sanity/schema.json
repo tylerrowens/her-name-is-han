@@ -1042,6 +1042,13 @@
           },
           "optional": true
         },
+        "note": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
         "items": {
           "type": "objectAttribute",
           "value": {
@@ -1186,21 +1193,6 @@
                   "rest": {
                     "type": "inline",
                     "name": "simpleDrinkSection"
-                  }
-                },
-                {
-                  "type": "object",
-                  "attributes": {
-                    "_key": {
-                      "type": "objectAttribute",
-                      "value": {
-                        "type": "string"
-                      }
-                    }
-                  },
-                  "rest": {
-                    "type": "inline",
-                    "name": "note"
                   }
                 }
               ]

@@ -435,6 +435,7 @@ export const MENU_PAGE_QUERY = defineQuery(`
             _key,
             _type,
             title,
+            note,
 
             _type == "note" => {
                 description

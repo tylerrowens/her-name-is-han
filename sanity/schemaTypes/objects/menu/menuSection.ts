@@ -24,12 +24,12 @@ export const menuSection = defineType({
       name: 'content',
       title: 'Content Groups',
       type: 'array',
-      description: 'Displayed in the right side column as a sub-section. Note: drag item to reorder.',
+      description:
+        'Displayed in the right side column as a sub-section. Note: drag item to reorder.',
       of: [
         defineArrayMember({type: 'foodSection'}),
         defineArrayMember({type: 'wineSection'}),
         defineArrayMember({type: 'simpleDrinkSection'}),
-        defineArrayMember({type: 'note'}),
       ],
       validation: (rule) => rule.required().min(1).error('Add at least one content group.'),
     }),
