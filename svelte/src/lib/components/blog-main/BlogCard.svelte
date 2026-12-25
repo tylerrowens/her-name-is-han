@@ -27,7 +27,7 @@
 
 <section>
 	<a href={`/stories/${post.slug ?? ''}`}>
-		<div class="aspect-[4/3] w-full overflow-hidden">
+		<div class="aspect-[4/3] w-full overflow-hidden bg-web-grey">
 			<Media
 				media={post.mainMedia}
 				title={post.title}

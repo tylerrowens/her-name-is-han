@@ -14,7 +14,7 @@
 <article class="flex flex-col my-lg-5 page-x sm:mx-[0px]">
 	<div class="flex justify-center">
 		<div class="grid w-full sm:w-[800px] grid-cols-2 gap-sm-3">
-			<div class="aspect-[3/4] overflow-hidden">
+			<div class="aspect-[3/4] overflow-hidden bg-web-grey">
 				<SanityImage
 					image={block.image1}
 					alt={block.image1?.alt ?? ''}
@@ -24,7 +24,7 @@
 					class="h-full w-full object-cover"
 				/>
 			</div>
-			<div class="aspect-[3/4] overflow-hidden">
+			<div class="aspect-[3/4] overflow-hidden bg-web-grey">
 				<SanityImage
 					image={block.image2}
 					alt={block.image2?.alt ?? ''}

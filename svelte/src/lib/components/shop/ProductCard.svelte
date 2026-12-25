@@ -23,7 +23,7 @@
 
 <section>
 	<a href={resolve(`/shop/${product.handle}`)}>
-		<div class="group relative aspect-[3/4] w-full overflow-hidden">
+		<div class="group relative aspect-[3/4] w-full overflow-hidden bg-web-grey">
 			{#if product.featuredImage?.url}
 				<img
 					src={product.featuredImage.url}

@@ -50,6 +50,9 @@
 	{#if posterUrl}
 		<link rel="preload" as="image" href={posterUrl} fetchpriority="high" />
 	{/if}
+	<title>Her name is Han.</title>
+	<meta name="description" content="Korean comfort food, made of memory." />
+	<meta property="og:site_name" content="Her name is Han." />
 </svelte:head>
 
 <section

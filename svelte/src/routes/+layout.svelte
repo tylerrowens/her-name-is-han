@@ -236,7 +236,7 @@
 <svelte:body onmouseleave={() => (openDropdown = null)} />
 <svelte:head
 	><link rel="icon" type="image/jpeg" href={favicon} />
-	<meta property="og:title" content="Her name is Han" />
+	<meta property="og:title" content="Her name is Han." />
 	<meta property="og:description" content="Korean comfort food, made of memory." />
 	<meta property="og:image" content="https://her-name-is-han.vercel.app/images/og-image.jpg" />
 	<meta

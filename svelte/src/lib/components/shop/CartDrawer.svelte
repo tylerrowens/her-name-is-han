@@ -45,7 +45,7 @@
 						<div class="flex border-t pt-xs-3">
 							<div class="flex min-w-0 flex-1 gap-xs-3">
 								{#if line.node.merchandise.image}
-									<div class="h-[80px] w-[60px] shrink-0">
+									<div class="h-[80px] w-[60px] shrink-0 bg-web-grey">
 										<img
 											src={line.node.merchandise.image.url}
 											alt={line.node.merchandise.image.altText ?? ''}

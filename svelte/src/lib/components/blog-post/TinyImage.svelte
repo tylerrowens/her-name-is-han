@@ -15,7 +15,7 @@
 <article class="flex flex-col items-center my-lg-5 page-x sm:mx-[0px]">
 	<div class="sm:w-[300px] justify-items-center">
 		<div class="p-xs-2">
-			<div class="aspect-[3/4] w-full sm:w-[200px] overflow-hidden">
+			<div class="aspect-[3/4] w-full sm:w-[200px] overflow-hidden bg-web-grey">
 				<Media {media} width={200} height={267} sizes="(min-width: 1075px) 200px, 100vw" />
 			</div>
 			{#if caption}

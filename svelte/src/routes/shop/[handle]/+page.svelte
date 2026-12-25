@@ -183,7 +183,7 @@
 			<div class="grid grid-cols-1 gap-md-4 sm:grid-cols-[400px_450px] xxl:grid-cols-[600px_450px]">
 				{#key data.product.id}
 					<div
-						class="relative aspect-[3/4] w-full self-start overflow-hidden sm:w-[400px] xxl:w-[600px]"
+						class="relative aspect-[3/4] w-full self-start overflow-hidden sm:w-[400px] xxl:w-[600px] bg-web-grey"
 					>
 						<div class="swiper h-full w-full" use:setupProductSwiper>
 							<div class="swiper-wrapper">

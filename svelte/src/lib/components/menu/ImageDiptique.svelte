@@ -28,7 +28,7 @@
 				class="grid w-full sm:w-[calc(400px_+_var(--spacing-md-3))] grid-cols-2 gap-xs-3 sm:gap-sm-3"
 			>
 				<div>
-					<div class="aspect-[3/4] overflow-hidden">
+					<div class="aspect-[3/4] overflow-hidden bg-web-grey">
 						<SanityImage
 							image={leftImage}
 							alt={leftImage.alt ?? ''}
@@ -45,7 +45,7 @@
 					{/if}
 				</div>
 				<div>
-					<div class="aspect-[3/4] overflow-hidden">
+					<div class="aspect-[3/4] overflow-hidden bg-web-grey">
 						<SanityImage
 							image={rightImage}
 							alt={rightImage.alt ?? ''}

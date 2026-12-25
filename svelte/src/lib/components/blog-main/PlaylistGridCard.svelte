@@ -38,7 +38,7 @@
 		target={playlist.spotifyUrl ? '_blank' : undefined}
 		rel={playlist.spotifyUrl ? 'noopener noreferrer' : undefined}
 	>
-		<div class="aspect-[4/3] w-full overflow-hidden">
+		<div class="aspect-[4/3] w-full overflow-hidden bg-web-grey">
 			<Media
 				media={displayMedia}
 				title={playlist.title}

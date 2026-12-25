@@ -45,13 +45,13 @@
 		{sizes}
 		{loading}
 		{fetchpriority}
-		class="block h-full w-full object-cover"
+		class="block h-full w-full object-cover bg-web-grey"
 	/>
 {:else if media?.mediaType === 'video' && playbackId}
 	<mux-video
 		playback-id={playbackId}
 		poster={posterUrl}
-		class="block h-full w-full"
+		class="block h-full w-full bg-web-grey"
 		style="--media-object-fit: cover"
 		autoplay
 		muted

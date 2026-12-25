@@ -23,7 +23,7 @@
 	<article class="flex flex-col">
 		<div class="flex flex-row justify-center">
 			<div class="flex flex-col w-full">
-				<div class="aspect-[4/3] w-full overflow-hidden">
+				<div class="aspect-[4/3] w-full overflow-hidden bg-web-grey">
 					<SanityImage
 						{image}
 						alt={image.alt ?? ''}

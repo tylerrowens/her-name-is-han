@@ -52,7 +52,7 @@
 <section>
 	<div class="grid grid-cols-1 gap-md-4 sm:grid-cols-[600px_450px]">
 		{#key location._id}
-			<div class="relative aspect-[4/3] overflow-hidden sm:aspect-auto">
+			<div class="relative aspect-[4/3] overflow-hidden sm:aspect-auto bg-web-grey">
 				{#if images.length > 0}
 					<div class="swiper h-full w-full" use:setupLocationSwiper>
 						<div class="swiper-wrapper">
